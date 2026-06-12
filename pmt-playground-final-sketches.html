@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PMT Playground — Final Sketches</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css" />
+<style>
+  :root{
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --teal:#0B7B82;--ink:#23241f;--muted:#6b6f6a;--line:rgba(0,0,0,0.10);--well:#F6F6F2;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:var(--font-sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:48px 28px 84px;}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600;margin:0 0 8px;}
+  h1{font-size:31px;font-weight:600;margin:0 0 8px;letter-spacing:-0.01em;}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 4px;}
+  .lede{font-size:15px;color:#3a3b37;margin:16px 0 0;max-width:700px;line-height:1.6;}
+  hr.rule{border:none;border-top:1px solid var(--line);margin:38px 0;}
+  h2{font-size:21px;font-weight:600;margin:42px 0 14px;letter-spacing:-0.01em;display:flex;align-items:center;gap:10px;}
+  h2 .tick{width:8px;height:21px;background:var(--teal);border-radius:2px;display:inline-block;}
+  p{margin:0 0 14px;line-height:1.6;}
+  .dec{display:flex;gap:10px;align-items:flex-start;margin:10px 0;}
+  .dec .ck{color:#1D9E75;font-size:17px;flex:0 0 auto;line-height:1.5;}
+  .dec .body{font-size:14px;color:#3a3b37;line-height:1.55;}
+  .dec .body b{color:var(--ink);}
+  .tag{display:inline-block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:middle;}
+  .tag.rev{background:#F0F6F6;color:#0B7B82;}
+  .tag.be{background:#F1EEF6;color:#6b4fa3;}
+  code{font-family:var(--font-mono);font-size:.92em;background:#F2F2EE;border-radius:4px;padding:0 4px;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:8px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .card h4{margin:0 0 8px;font-size:14px;font-weight:600;}
+  .card.in h4{color:var(--teal);}
+  .card.out h4{color:#9a4a3a;}
+  .card ul{margin:0;padding-left:18px;}
+  .card li{margin:5px 0;font-size:13.5px;line-height:1.5;}
+  .sketch{margin:26px 0;}
+  .sketch-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;}
+  .sketch-num{font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--teal);border-radius:6px;padding:3px 9px;}
+  .sketch-head h3{margin:0;font-size:16px;font-weight:600;}
+  .cap{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;}
+  .capsm{font-size:12px;color:var(--muted);margin:0 0 8px;}
+  .well{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  footer{margin-top:48px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px;}
+  @media (max-width:680px){.wrap{padding:32px 16px 56px;}h1{font-size:26px;}.twocol{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Intermediate Project · PMT Playground</p>
+  <h1>Final sketches</h1>
+  <p class="meta"><b>Tanish Gudise</b> · Intern Manager: Haiyu Zhang · MLI AI Dev Experience</p>
+  <p class="meta">Window: Jun 9 – Jun 20, 2026 (Week 2–3)</p>
+  <p class="lede">A native ad-hoc Playground inside the Prompt Management Tool: open a prompt version, fill its variables, send an optional user message, run it against the model, and see the result — bringing testing into PMT instead of redirecting to Braintrust. Sketches are illustrative and use the current PMT skin.</p>
+
+  <hr class="rule" />
+
+  <h2><span class="tick"></span>Design decisions</h2>
+  <p class="capsm"><span class="tag rev">Review</span> = from review with Haiyu &nbsp; <span class="tag be">Backend</span> = grounded in the current PMT execution code</p>
+
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body">Launch from <b>within the prompt editor</b>, so the user sees the prompt before running. <span class="tag rev">Review</span></div></div>
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body">A separate, optional <b>User message</b>, distinct from template variables — maps to the execute call's user turn. <span class="tag rev">Review</span> <span class="tag be">Backend</span></div></div>
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body"><b>Model config</b> in a compact dropdown (model, temperature, max tokens, top&nbsp;P), Braintrust-style. <span class="tag rev">Review</span></div></div>
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body"><b>Adaptive result panel</b> — Result + Trace + Metrics stacked when there's room, tabs when cramped. <span class="tag rev">Review</span></div></div>
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body">Built on the existing <code>FLAVA_SANDBOX</code> via <code>initializeSandbox</code> → <code>executeSandbox</code> (two calls behind one Run); reuse <code>SandboxPrototype</code>'s <code>MockDataFields</code> UI. No new endpoint. <span class="tag be">Backend</span></div></div>
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body">v1 covers the <code>#{#var}</code> mockData substitution; standard <code>{{var}}</code> / CDE-path hydration is a <b>tracked dependency on csp-command-hub</b>, not built in this window. <span class="tag be">Backend</span></div></div>
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body">Metrics limited to <b>client-timed latency + status</b> (token counts aren't surfaced by the API); trace comes from <code>thoughtsDetails</code>. <span class="tag be">Backend</span></div></div>
+  <div class="dec"><i class="ti ti-circle-check ck" aria-hidden="true"></i><div class="body">No permission work needed — <b>read-only users can run</b> a sandbox; the only gate is the Viaduct internal-tools scope PMT already has. <span class="tag be">Backend</span></div></div>
+
+  <hr class="rule" />
+
+  <h2><span class="tick"></span>Sketches</h2>
+
+  <!-- SKETCH 1 -->
+  <div class="sketch">
+    <div class="sketch-head"><span class="sketch-num">1</span><h3>Entry from the prompt editor</h3></div>
+    <p class="cap">The Run-in-playground action lives in the editor, where the prompt's system message is in view.</p>
+    <div class="well">
+      <div style="background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:12px;overflow:hidden;font-family:var(--font-sans);color:#2b2b2b;font-size:13px;">
+        <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+          <span style="color:#0B7B82;font-size:12px;">refund-eligibility-classifier</span>
+          <i class="ti ti-chevron-right" style="font-size:13px;color:#aaa;" aria-hidden="true"></i>
+          <span style="font-weight:500;">v1</span>
+          <span style="background:#EEEEEA;color:#5F5E5A;padding:2px 9px;border-radius:6px;font-size:12px;">Draft</span>
+          <span style="margin-left:auto;display:inline-flex;align-items:center;gap:9px;">
+            <span style="border:0.5px solid rgba(0,0,0,0.18);color:#555;border-radius:8px;padding:7px 13px;display:inline-flex;align-items:center;gap:5px;"><i class="ti ti-device-floppy" style="font-size:14px;" aria-hidden="true"></i>Save</span>
+            <span style="background:#0B7B82;color:#fff;border-radius:8px;padding:7px 15px;display:inline-flex;align-items:center;gap:6px;"><i class="ti ti-player-play" style="font-size:15px;" aria-hidden="true"></i>Run in playground</span>
+          </span>
+        </div>
+        <div style="padding:16px;">
+          <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin-bottom:8px;">Messages</div>
+          <div style="border:0.5px solid rgba(0,0,0,0.12);border-radius:10px;overflow:hidden;">
+            <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#F6F6F2;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+              <span style="font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:#0B7B82;font-weight:600;">System</span>
+              <i class="ti ti-dots" style="margin-left:auto;font-size:15px;color:#aaa;" aria-hidden="true"></i>
+            </div>
+            <div style="padding:12px;line-height:1.8;color:#333;">You are a support assistant for Airbnb operating under the <span style="background:#E1F0F0;color:#0B7B82;padding:1px 6px;border-radius:5px;font-family:var(--font-mono);font-size:12px;">#{#policy_region}</span> refund policy. Read the guest's message and classify their refund eligibility as ELIGIBLE, INELIGIBLE, or NEEDS_REVIEW, with a short explanation.</div>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#0B7B82;font-size:13px;"><i class="ti ti-plus" style="font-size:15px;" aria-hidden="true"></i>Add message</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKETCH 2 -->
+  <div class="sketch">
+    <div class="sketch-head"><span class="sketch-num">2</span><h3>The playground (v1, on FLAVA mockData)</h3></div>
+    <p class="cap">Variable inputs parsed from the instruction and sent as <code>mockData</code>; an optional user message sent at execute; result, trace, and metrics in the expanded panel.</p>
+    <div class="well">
+      <div style="background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:12px;overflow:hidden;font-family:var(--font-sans);color:#2b2b2b;font-size:13px;">
+        <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:0.5px solid rgba(0,0,0,0.08);">
+          <span style="color:#0B7B82;font-size:12px;">refund-eligibility-classifier</span>
+          <i class="ti ti-chevron-right" style="font-size:13px;color:#aaa;" aria-hidden="true"></i>
+          <span style="font-weight:500;">v1</span>
+          <span style="background:#EEEEEA;color:#5F5E5A;padding:2px 9px;border-radius:6px;font-size:12px;">Draft</span>
+          <span style="margin-left:auto;display:inline-flex;align-items:center;gap:9px;">
+            <span style="border:0.5px solid rgba(0,0,0,0.18);color:#444;border-radius:8px;padding:6px 11px;display:inline-flex;align-items:center;gap:6px;font-size:12px;"><i class="ti ti-adjustments" style="font-size:14px;" aria-hidden="true"></i>claude-sonnet-4<i class="ti ti-chevron-down" style="font-size:13px;color:#999;" aria-hidden="true"></i></span>
+            <span style="background:#0B7B82;color:#fff;border-radius:8px;padding:7px 16px;display:inline-flex;align-items:center;gap:6px;"><i class="ti ti-player-play" style="font-size:15px;" aria-hidden="true"></i>Run</span>
+          </span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;">
+          <div style="flex:1;min-width:262px;padding:14px;border-right:0.5px solid rgba(0,0,0,0.08);">
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin-bottom:7px;">Instruction · system message <span style="text-transform:none;letter-spacing:0;color:#bbb;">· fetched from version</span></div>
+            <div style="background:#FAFAF8;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;padding:11px;line-height:1.7;color:#333;">You are a support assistant operating under the <span style="background:#E1F0F0;color:#0B7B82;padding:1px 5px;border-radius:5px;font-family:var(--font-mono);font-size:12px;">#{#policy_region}</span> refund policy. Classify the guest's refund eligibility.</div>
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin:14px 0 7px;">Template variables <span style="text-transform:none;letter-spacing:0;color:#bbb;">· sent as mockData</span></div>
+            <label style="display:block;margin-bottom:3px;">policy_region</label>
+            <div style="border:0.5px solid rgba(0,0,0,0.18);border-radius:8px;padding:9px;color:#333;">EU</div>
+            <div style="display:flex;gap:6px;align-items:flex-start;margin-top:7px;color:#a08a4a;background:#FBF6E9;border:0.5px solid #EBDDB5;border-radius:7px;padding:7px 9px;font-size:11px;line-height:1.5;"><i class="ti ti-info-circle" style="font-size:14px;flex:0 0 auto;" aria-hidden="true"></i><span>Works today for <span style="font-family:var(--font-mono);">#{#var}</span> slots. Standard <span style="font-family:var(--font-mono);">{{var}}</span> / CDE variables need backend hydration (csp-command-hub).</span></div>
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin:14px 0 7px;">User message <span style="text-transform:none;letter-spacing:0;color:#bbb;">· sent at execute · optional</span></div>
+            <div style="border:0.5px solid rgba(0,0,0,0.18);border-radius:8px;padding:9px;color:#333;line-height:1.5;min-height:50px;">"I cancelled 2 days before check-in but was still charged the full amount. Reservation status: completed."</div>
+          </div>
+          <div style="flex:1;min-width:262px;padding:14px;">
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin-bottom:7px;">Result</div>
+            <div style="background:#FAFAF8;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;padding:11px;line-height:1.7;color:#333;">Under the EU refund policy, this is likely ELIGIBLE. The guest cancelled within the cooling-off window, so the "completed" status appears to reflect the stay record rather than a non-refundable charge. Recommend a full refund unless the cancellation falls outside the policy window.</div>
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin:16px 0 7px;">Trace <span style="text-transform:none;letter-spacing:0;color:#bbb;">· from thoughtsDetails</span></div>
+            <div style="display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);"><i class="ti ti-check" style="color:#1D9E75;font-size:14px;" aria-hidden="true"></i><span>initializeSandbox <span style="color:#aaa;">— instruction + mockData</span></span><span style="color:#888;">—</span></div>
+            <div style="display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:6px 0;"><i class="ti ti-check" style="color:#1D9E75;font-size:14px;" aria-hidden="true"></i><span>executeSandbox <span style="color:#aaa;">— on_llm_end</span></span><span style="color:#888;">1.8s</span></div>
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin:16px 0 7px;">Metrics</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:#F1EFE8;border-radius:7px;padding:8px;"><div style="font-size:11px;color:#888;">Latency <span style="color:#bbb;">· client-timed</span></div><div style="font-size:16px;">1.84s</div></div>
+              <div style="background:#F1EFE8;border-radius:7px;padding:8px;"><div style="font-size:11px;color:#888;">Status</div><div style="font-size:16px;color:#0B7B82;">Success</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKETCH 3 -->
+  <div class="sketch">
+    <div class="sketch-head"><span class="sketch-num">3</span><h3>Adaptive result layout</h3></div>
+    <p class="cap">Everything stacked when the screen is wide; collapses to tabs when it isn't.</p>
+    <div class="well">
+      <div style="display:flex;flex-wrap:wrap;gap:14px;font-family:var(--font-sans);color:#2b2b2b;font-size:13px;">
+        <div style="flex:1;min-width:240px;">
+          <p class="capsm">Wide screen — expanded</p>
+          <div style="background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:12px;padding:14px;">
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin-bottom:7px;">Result</div>
+            <div style="background:#FAFAF8;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;padding:11px;line-height:1.7;color:#333;">Under the EU refund policy, this is likely ELIGIBLE. The guest cancelled within the cooling-off window…</div>
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin:14px 0 7px;">Trace</div>
+            <div style="display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:0.5px solid rgba(0,0,0,0.06);"><i class="ti ti-check" style="color:#1D9E75;font-size:14px;" aria-hidden="true"></i><span>initializeSandbox</span><span style="color:#888;">—</span></div>
+            <div style="display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:6px 0;"><i class="ti ti-check" style="color:#1D9E75;font-size:14px;" aria-hidden="true"></i><span>executeSandbox</span><span style="color:#888;">1.8s</span></div>
+            <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin:14px 0 7px;">Metrics</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:#F1EFE8;border-radius:7px;padding:8px;"><div style="font-size:11px;color:#888;">Latency</div><div style="font-size:16px;">1.84s</div></div>
+              <div style="background:#F1EFE8;border-radius:7px;padding:8px;"><div style="font-size:11px;color:#888;">Status</div><div style="font-size:16px;color:#0B7B82;">Success</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:0 0 280px;max-width:280px;">
+          <p class="capsm">Narrow / short screen — tabs</p>
+          <div style="background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:12px;padding:14px;">
+            <div style="display:flex;gap:16px;border-bottom:0.5px solid rgba(0,0,0,0.1);margin-bottom:12px;"><span style="border-bottom:2px solid #0B7B82;color:#0B7B82;padding-bottom:7px;">Result</span><span style="color:#bbb;padding-bottom:7px;">Trace</span><span style="color:#bbb;padding-bottom:7px;">Metrics</span></div>
+            <div style="background:#FAFAF8;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;padding:11px;line-height:1.7;color:#333;">Under the EU refund policy, this is likely ELIGIBLE. The guest cancelled within the cooling-off window…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKETCH 4 -->
+  <div class="sketch">
+    <div class="sketch-head"><span class="sketch-num">4</span><h3>Model-config dropdown</h3></div>
+    <p class="cap">Collapsed to the model name; opens to model + parameters, so it doesn't crowd the prompt area.</p>
+    <div class="well">
+      <div style="display:flex;justify-content:flex-end;font-family:var(--font-sans);color:#2b2b2b;font-size:13px;">
+        <div style="width:248px;">
+          <div style="border:0.5px solid #0B7B82;color:#0B7B82;border-radius:8px;padding:6px 11px;display:flex;align-items:center;gap:6px;font-size:12px;"><i class="ti ti-adjustments" style="font-size:14px;" aria-hidden="true"></i>claude-sonnet-4<i class="ti ti-chevron-down" style="font-size:13px;margin-left:auto;" aria-hidden="true"></i></div>
+          <div style="border:0.5px solid rgba(0,0,0,0.14);border-radius:10px;margin-top:6px;padding:12px;background:#fff;">
+            <label style="font-size:11px;color:#888;display:block;margin-bottom:3px;">Model</label>
+            <div style="border:0.5px solid rgba(0,0,0,0.18);border-radius:7px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;">claude-sonnet-4 <i class="ti ti-chevron-down" style="font-size:13px;color:#aaa;" aria-hidden="true"></i></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><label style="font-size:12px;color:#555;">Temperature</label><span style="font-size:12px;color:#333;">0.2</span></div>
+            <div style="height:4px;background:#E1F0F0;border-radius:3px;margin-bottom:12px;position:relative;"><span style="position:absolute;left:18%;top:-4px;width:12px;height:12px;border-radius:50%;background:#0B7B82;"></span></div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;"><label style="font-size:11px;color:#888;">Max tokens</label><div style="border:0.5px solid rgba(0,0,0,0.18);border-radius:7px;padding:6px 8px;">512</div></div>
+              <div style="flex:1;"><label style="font-size:11px;color:#888;">Top P</label><div style="border:0.5px solid rgba(0,0,0,0.18);border-radius:7px;padding:6px 8px;">1.0</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKETCH 5 -->
+  <div class="sketch">
+    <div class="sketch-head"><span class="sketch-num">5</span><h3>States — validation, in-progress, failed</h3></div>
+    <p class="cap">The states the build has to handle beyond the happy path.</p>
+    <div class="well">
+      <div style="display:flex;flex-direction:column;gap:12px;font-family:var(--font-sans);color:#2b2b2b;font-size:13px;">
+        <div style="background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:12px;padding:14px;">
+          <div style="font-size:11px;color:#888;margin-bottom:10px;display:flex;align-items:center;gap:6px;"><i class="ti ti-alert-circle" style="font-size:15px;color:#A32D2D;" aria-hidden="true"></i>Validation — required variable left empty</div>
+          <label style="display:block;margin-bottom:3px;">policy_region <span style="color:#A32D2D;">*</span></label>
+          <div style="border:1px solid #E24B4A;border-radius:8px;padding:9px;color:#bbb;min-height:34px;">e.g. EU</div>
+          <div style="color:#A32D2D;font-size:12px;margin-top:4px;">This variable is required.</div>
+          <div style="display:flex;margin-top:12px;"><span style="margin-left:auto;background:#C7E2E3;color:#7aa6a8;border-radius:8px;padding:7px 16px;display:inline-flex;align-items:center;gap:6px;"><i class="ti ti-player-play" style="font-size:15px;" aria-hidden="true"></i>Run</span></div>
+        </div>
+        <div style="background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:12px;padding:14px;">
+          <div style="font-size:11px;color:#888;margin-bottom:10px;display:flex;align-items:center;gap:6px;"><i class="ti ti-loader" style="font-size:15px;color:#0B7B82;" aria-hidden="true"></i>In progress — executeSandbox running</div>
+          <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin-bottom:7px;">Result</div>
+          <div style="background:#FAFAF8;border:0.5px solid rgba(0,0,0,0.1);border-radius:8px;padding:30px 12px;text-align:center;color:#0B7B82;"><i class="ti ti-loader-2" style="font-size:24px;display:block;margin-bottom:8px;" aria-hidden="true"></i>Running…</div>
+        </div>
+        <div style="background:#fff;border:0.5px solid rgba(0,0,0,0.15);border-radius:12px;padding:14px;">
+          <div style="font-size:11px;color:#888;margin-bottom:10px;display:flex;align-items:center;gap:6px;"><i class="ti ti-alert-triangle" style="font-size:15px;color:#A32D2D;" aria-hidden="true"></i>Run failed (or timed out — 60s limit)</div>
+          <div style="font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#aaa;margin-bottom:7px;">Result</div>
+          <div style="background:#FCEBEB;border:0.5px solid #F09595;border-radius:8px;padding:12px;color:#791F1F;line-height:1.6;">
+            <div style="font-weight:500;margin-bottom:3px;">Run failed</div>
+            <div style="font-size:12px;">The sandbox call didn't complete. Your prompt and inputs are unchanged — you can retry.</div>
+            <span style="margin-top:10px;display:inline-flex;background:#fff;border:0.5px solid #C97A7A;color:#791F1F;border-radius:7px;padding:5px 12px;font-size:12px;align-items:center;gap:5px;"><i class="ti ti-refresh" style="font-size:13px;" aria-hidden="true"></i>Retry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule" />
+
+  <h2><span class="tick"></span>Scope</h2>
+  <div class="twocol">
+    <div class="card in">
+      <h4>In scope (v1, Week 3)</h4>
+      <ul>
+        <li>Native ad-hoc run in PMT, launched from the editor</li>
+        <li>Variable inputs for <code>#{#var}</code> slots, parsed from the instruction, sent as mockData</li>
+        <li>Optional user message (sent at execute)</li>
+        <li>Model-config dropdown</li>
+        <li>Result display + validation, in-progress, failed states</li>
+        <li>Optional: trace + latency/status metrics</li>
+      </ul>
+    </div>
+    <div class="card out">
+      <h4>Out / deferred</h4>
+      <ul>
+        <li>Standard <code>{{var}}</code> / CDE-path hydration → csp-command-hub dependency</li>
+        <li>Token-count metrics (not surfaced by the API)</li>
+        <li>Batch runs, datasets, virtual judge (later milestones)</li>
+        <li>AI assistance and evaluation (capstone)</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Final intermediate-project sketches · prepared for review with Haiyu Zhang · MLI AI Dev Experience · Week 2–3.
+  </footer>
+
+</div>
+</body>
+</html>
